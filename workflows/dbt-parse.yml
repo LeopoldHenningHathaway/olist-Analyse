@@ -1,0 +1,31 @@
+name: dbt parse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System-Pakete
+        run: sudo apt-get update && sudo apt-get install -y unixodbc
+
+      - name: dbt installieren
+        run: pip install dbt-sqlserver
+
+      - name: Projekt parsen
+        run: dbt parse
+        env:
+          DBT_PROFILES_DIR: .
+          AZURE_SQL_SERVER: platzhalter.database.windows.net
+          AZURE_SQL_DB: platzhalter
+          AZURE_SQL_USER: platzhalter
+          AZURE_SQL_PASSWORD: platzhalter
