@@ -9,6 +9,8 @@ select
     o.purchase_date_key,
     o.order_status,
     o.is_late,
+    o.delivery_status,
+    o.delivery_status_sort,
     o.review_score,
     i.price,
     i.freight_value,

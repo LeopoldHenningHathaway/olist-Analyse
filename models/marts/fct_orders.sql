@@ -74,6 +74,20 @@ select
         when datediff(day, o.estimated_delivery_at, o.delivered_at) > 0 then 1
         else 0
     end                                                    as is_late,
+    case
+        when o.delivered_at is null then N'Nicht geliefert'
+        when datediff(day, o.estimated_delivery_at, o.delivered_at) <= 0 then N'Pünktlich'
+        when datediff(day, o.estimated_delivery_at, o.delivered_at) <= 3 then N'1-3 Tage zu spät'
+        when datediff(day, o.estimated_delivery_at, o.delivered_at) <= 7 then N'4-7 Tage zu spät'
+        else N'8+ Tage zu spät'
+    end                                                    as delivery_status,
+    case
+        when o.delivered_at is null then 5
+        when datediff(day, o.estimated_delivery_at, o.delivered_at) <= 0 then 1
+        when datediff(day, o.estimated_delivery_at, o.delivered_at) <= 3 then 2
+        when datediff(day, o.estimated_delivery_at, o.delivered_at) <= 7 then 3
+        else 4
+    end                                                    as delivery_status_sort,
     coalesce(i.item_count, 0)                              as item_count,
     coalesce(i.seller_count, 0)                            as seller_count,
     coalesce(i.items_revenue, 0)                           as items_revenue,
