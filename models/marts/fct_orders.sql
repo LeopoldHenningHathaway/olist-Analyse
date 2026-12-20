@@ -94,7 +94,7 @@ select
     coalesce(i.freight_value, 0)                           as freight_value,
     coalesce(p.payment_value, 0)                           as payment_value,
     p.max_installments,
-    mp.payment_type                                        as main_payment_type,
+    replace(mp.payment_type, '_', ' ')                     as main_payment_type,
     r.review_score
 from orders o
 left join customers c     on c.customer_id = o.customer_id
