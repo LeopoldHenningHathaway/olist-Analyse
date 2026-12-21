@@ -81,7 +81,7 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 1. **Die folgende Tabelle erläutert, welche Technologien für das Projekt genutzt wurden und begründet diese kurz.**
 
 | Technologie | Auswahl | Begründung |
-|---|---|---|---|
+|---|---|---|
 | Cloud-Datenbank | **Azure SQL Database** (Free Offer, serverless, Auto-Pause) Keine Kosten, weitverbreitet und keine Kreditkarte nötig (Studentenabo). BigQuery wurde (mangels Kreditkarte) nicht verwendet. Die Snowflake-Trialversion ist zeitlich begrenzt. |
 | ELT vs. ETL | **ELT**, Rohschicht komplett als Text | Das Laden kann anhand der Ausgangsdaten nicht an fehlerhaften Werten scheitern. Typen und Bereinigung stehen nachvollziehbar in dbt (`try_cast`). |
 | Transformation | **dbt Core** mit `dbt-sqlserver` |  Kostenlos inkl. Tests, Lineage und Dokumentation. |
