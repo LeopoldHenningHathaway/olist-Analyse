@@ -20,11 +20,11 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 ### **1. Fragestellungen und Motivation**
 
 **1. Zwei Leitfragen**
-   1. Wo und wann treten Lieferverzögerungen auf, wie entwickeln sich diese im Zeitverlauf und inwiefern ist ein Zusammenhang zur Kundenzufriedenheit zu erfassen.
-   2. Wie entwickelt sich der Umsatz im Zeitverlauf und wie setzt sich dieser aus den Produktkategorien, Regionen der Käufer bzw. Verkäufer zusammen.
+    1. Wo und wann treten Lieferverzögerungen auf, wie entwickeln sich diese im Zeitverlauf und inwiefern ist ein Zusammenhang zur Kundenzufriedenheit zu erfassen.
+    2. Wie entwickelt sich der Umsatz im Zeitverlauf und wie setzt sich dieser aus den Produktkategorien, Regionen der Käufer bzw. Verkäufer zusammen.
 **2. Motivation**
-  1. Eine vollständige End-to-End Datenkette (von Rohdaten über Ingestion, Transformation, Test/Dokumentation bis Visualisierung) im Bereich Data Analysis/Business Intelligence umsetzen, um ein Referenzprojekt für Recruiter zu haben.
-  2. Dies möglichst Kostengünstig und transparent umsetzen.
+    1. Eine vollständige End-to-End Datenkette (von Rohdaten über Ingestion, Transformation, Test/Dokumentation bis Visualisierung) im Bereich Data Analysis/Business Intelligence umsetzen, um ein Referenzprojekt für Recruiter zu haben.
+    2. Dies möglichst Kostengünstig und transparent umsetzen.
 
   
 ### **2. Ergebnisübersicht**
