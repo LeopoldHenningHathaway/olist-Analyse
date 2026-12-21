@@ -19,10 +19,10 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 ### **1. Fragestellungen und Motivation**
 
-**1. Zwei Leitfragen**
+1. **Zwei Leitfragen**
     1. Wo und wann treten Lieferverzögerungen auf, wie entwickeln sich diese im Zeitverlauf und inwiefern ist ein Zusammenhang zur Kundenzufriedenheit zu erfassen.
     2. Wie entwickelt sich der Umsatz im Zeitverlauf und wie setzt sich dieser aus den Produktkategorien, Regionen der Käufer bzw. Verkäufer zusammen.
-**2. Motivation**
+2. **Motivation**
     1. Eine vollständige End-to-End Datenkette (von Rohdaten über Ingestion, Transformation, Test/Dokumentation bis Visualisierung) im Bereich Data Analysis/Business Intelligence umsetzen, um ein Referenzprojekt für Recruiter zu haben.
     2. Dies möglichst Kostengünstig und transparent umsetzen.
 
@@ -50,4 +50,28 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 5. Die Produktkategorien health beauty, watches gifts und bed bath table erzielen jeweils mehr als eine Million R$ Umsatz. Während die Kundenbewertungen über die meisten Kategorien hinweg ein relativ homogenes Niveau (ca. 4,0) aufweisen, zeigt sich  bei office furniture eine niedrigere Zufriedenheit (3,6).
 6. Als Hauptzahlart dominieren Kreditkartenzahlungen (ca. 75.000 Bestellungen), gefolgt von "boleto",einem "Kauf auf Vorkasse" Konzept (ca. 20.000 Bestellungen).
 
-> **Zu beachten** sei, dass die Auswertungen Zusammenhänge in den Daten aufzeigen. Sie stellen keine (statistisch) gesicherten Ursache-Wirkungs-Beziehungen dar und vernachlässigen nicht erhobene Daten wie Erwartungshaltung, (einzelne) Produktmängel.
+> **Zu beachten:** sei, dass die Auswertungen Zusammenhänge in den Daten aufzeigen. Sie stellen keine (statistisch) gesicherten Ursache-Wirkungs-Beziehungen dar und vernachlässigen nicht erhobene Daten wie Erwartungshaltung oder (einzelne) Produktmängel.
+ 
+### **3. Datenbasis**
+
+Quelle: *Brazilian E-Commerce Public Dataset by Olist* ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)).
+Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem Zeitraum September 2016 bis September 2018, wobei die Randmonate eine dünne Datenbasis aufweisen (siehe hierzu [Entscheidungen, Annahmen und Grenzen]). Währung ist der **brasialianische Real (R$)**.
+
+**Die einzelne Dateien sind im folgenden kurz beschrieben:**
+| Datei | Inhalt | Zeilen |
+|---|---|---|
+| `olist_orders_dataset` | Bestellungen mit Status und Zeitstempeln | 99.441 |
+| `olist_order_items_dataset` | Bestellpositionen (Produkt, Verkäufer, Preis, Fracht) | 112.650 |
+| `olist_order_payments_dataset` | Zahlungen (Art, Raten, Betrag) | 103.886 |
+| `olist_order_reviews_dataset` | Kundenbewertungen | 99.224 |
+| `olist_customers_dataset` | Kunden mit Ort | 99.441 |
+| `olist_products_dataset` | Produktstammdaten | 32.951 |
+| `olist_sellers_dataset` | Verkäufer mit Ort | 3.095 |
+| `product_category_name_translation` | Kategorien Portugiesisch zu Englisch | 71 |
+| `olist_geolocation_dataset` | Geokoordinaten pro Postleitzahl | ca. 1 Mio., **nicht geladen** |
+
+**Wie die Dateien im relationalen Modell zusammenhängen ist durch folgende Abbildung beschrieben:**
+
+![Relationales Modell der Daten](img/Olist-Datenzusammenhang.png)
+
+> **Zu beachten:** Im Repository liegen keine Rohdaten (da diese frei zugänglich sind), sondern ausschließlich die staging bzw. marts Daten.
