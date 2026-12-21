@@ -142,3 +142,83 @@ Mittels den in `models/marts` aufgeführten Abfragen werden die  entwickelten Vi
 4. **Bewertung:** Bestellungen können mehrere Bewertungen haben, es wird stets die aktuellste verwendet
 
 > **Zu beachten:** Es ist eine Berücksichtigung von zwei Faktentabellen notwendig, da Bestellungen unterschiedliche Granularitäten aufweisen. Die Faktentabelle `models/marts/fct_orders.sql` enthält Informationen zu den konkreten Bestellungen selbst (z.B. Rechnungsbetrag und Zahlungsmethode). `models/marts/fct_order_items.sql` enthält hingegen Informationen zu Bestellpositionen, wie Produktkategorie der Artikel.
+
+## **6. Tests, Dokumentation und CI**
+
+### **6.1 Tests und Datenqualität**
+
+
+
+### **6.2 Dokumentation und CI**
+
+-**Dokumentation:** mittels `dbt docs generate --static`
+wird eine HTML-Seite zur Dokumentation. Sie ist auf [GitHub-Pages](https://leopoldhenninghathaway.github.io/olist-Analyse/#!/test/test.olist.assert_fct_order_items_unique_key) zugänglich und zeigt den Lineage-Graph (vgl. unten) des Datenflusses von den Rohdaten über das Staging zu den marts. Ebenso sind dort die Transformationsabfragen und entstehenden Views/Tabellen zu sehen.
+-**Continous Integration:** Bei jedem Push/Pull wird durch GitHub Actions `dbt parse` ausgelöst. Dieses prüft die Syntax, Abhängigkeiten und Verweise ohne Azure-Datenbankverbindung, da diese jedes mal die virtuellen Kerne verbrauchen würden.
+
+![Lineage-Graph der Daten](img/Lineage-Graph.png)
+
+## **7. Power BI**
+
+### **7.1 Das Datenmodell**
+
+Die Daten werden mittels Import-Modus aus der Cloud in Power BI geladen. Die folgende Abbildung zeigt das in Power BI aufgebaute Starschema.
+
+Direkte Beziehungen von der fct_order_items Tabelle zu den Dimensionstabellen für die Käufer und Daten wurden entfernt, da zwei Faktentabellen zu mehrdeutigen Filtermöglichkeiten führen. Über den Zusammenhang von fct_orders und fct_order_items werden Filterungen wiederum ermöglicht.
+
+### **7.2 Kennzeichen/Measure**
+
+Alle definierten Measuren befinden sich in der Tabelle _Kennzahlen. Die meisten hängen an der fct_order_items Tabelle um feingranulare Filterungen wie bspw. nach Verkäuferdaten durchführen zu können. Die folgende Tabelle gibt alle definierten Kennzahlen inkl. ihrer Definition an.
+
+| Kennzahl | Definition |
+|---|---|
+| **Umsatz (Warenwert)** | Summe der Artikelpreise ohne Versand, ohne Status *canceled* und *unavailable*. Umsatz entsprich dem Handelsvolumen der Verkäufer. |
+| **Bestellungen** | Anzahl unterschiedlicher Bestellungen mit mindestens einer Position, ohne stornierte und nicht verfügbare |
+| **Durchschnittlicher Bestellwert** | Umsatz geteilt durch Bestellungen |
+| **Verspätet** | Lieferdatum liegt nach dem geschätzten Lieferdatum |
+| **Verspätungsquote** | Verspätete Bestellungen geteilt durch gelieferte Bestellungen |
+| **Pünktlichkeitsquote** | 1-Verspätungsquote |
+| **Durchschnittliche Lieferdauer** | Tage zwischen Kauf und Lieferung, über Positionen gemittelt |
+| **Durchschnittliche Bewertung** | Mittel der Bewertungen |
+| **Anteil schlechte Bewertungen** | Bestellungen mit maximal 2 Sternen geteilt durch Bestellungen mit Bewertung |
+| **Kunden** | Unterschiedliche Personen mit Bestellung |
+| **Wiederkaufrate** | Anteil der Personen mit insgesamt mindestens zwei Bestellungen |
+| **Aktive Verkäufer** | Unterschiedliche Verkäufer mit verkauften Positionen |
+
+Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu ermöglichen.
+
+### **7.3 Die Dashboards**
+
+**Gestaltungsgrundlagen:**
+
+- Von oben nach unten/links nach rechts: Kennzahlen, Trends, Details.
+- Hauptfarbe(n): Blau als Hauptfarbe, Rot für Kontraste.
+- Titel: nennen Aussage und Währungseinheit.
+- Feste Skala für die Bewertungen, um Abfall und Vergleich nicht zu verfälschen.
+- Top-N-Filter: Top 10/15/25 wo sie aufgrund des Informationsgehalts sinnvoll wirken.
+- Jahresfilter als Kacheln, um einzelne Jahre auszuwerten.
+- Jedes Dashboard soll eine Frage beantworten.
+
+**Seite 1: Genereller Überblick.** *Wie läuft das Geschäft?*
+
+- Fünf Kennzahlen: Umsatz, Bestellungen, durchschnittlicher Bestellwert, durchschnittliche Bewertung, Pünktlichkeitsquote.
+- Liniendiagramm: Umsatz pro Monat (R$) mit Spitze am Black-Friday 2017.
+- Top-10-Bundesstaaten nach Umsatz (aus Kundenseite) bzw.Top-10-Produktategorien nach Umsatz.
+
+![Überblick](img/Überblick.png)
+
+**Seite 2: Lieferung & Kundenzufriedenheit.** *Wie hängt Pünktlichkeit mit Bewertungen zusammen?*
+
+- Fünf Karten: Pünktlichkeitsquote, Durchschnittliche Lieferdauer, verspätete Bestellungen, durchschnittliche Bewertung, Anteil schlechter Bewertungen.
+- Säulendiagramm: durchschnittliche Bewertung nach Liefer(verzögerungs)status. Feste Skala von 0 bis 5.
+- Liniendiagramm: Verspätungsquote pro Monat ab Januar 2017. Hier wurde 2016 bewusst exkludiert, da hier mutmaßlich das Geschäft anlief bzw. dort sehr hohe Werte um die 90% waren, weshalb die Y-Achse komplett verzerrt wäre.
+- Balkendiagramm: Verspätungsquote nach Bundesstaat (mit mindestens 1.000 Bestellungen)
+
+![Lieferung und Kundenzufriedenheit](img/Lieferung und Kundenzufriedenheit.png)
+
+**Seite 3: Produkte, Verkäufer & Kunden.** *Was wird von wem, an wen, verkauft?*
+
+- Vier Karten: Kunden, Wiederkaufrate, verkaufte Artikel, aktive Verkäufer.
+- Tabelle: Top-25-Produktkategorien im Vergleich nach Umsatz, Bestellungen, durchschnittliche Bewertung und Verspätungsquoten (Bedingte Formation nach Umsatz und Bewertung).
+- Bestellungen nach Hauptzahlart und Top-10-Verkäuferstandorte nach Umsatz.
+
+![Produkte Verkäufer und Kunden](img/Produkte Verkäufer und Kunden.png)
