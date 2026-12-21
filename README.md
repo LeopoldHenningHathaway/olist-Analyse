@@ -10,8 +10,8 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 1. [Fragestellungen und Motivation](#1-fragestellungen-und-motivation)
 2. [Ergebnisübersicht]
 3. [Datenbasis]
-4. [Architektur und verwendete Technologien]
-5. [Pipeline im Detail]
+4. [Vorgehen und verwendete Technologien]
+5. [DER ELT-Prozess]
 6. [Tests, Dokumentation und CI]
 7. [Power BI]
 8. [Entscheidungen, Annahmen und Grenzen]
@@ -75,3 +75,70 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 ![Relationales Modell der Daten](img/Olist-Datenzusammenhang.png)
 
 > **Zu beachten:** Im Repository liegen keine Rohdaten (da diese frei zugänglich sind), sondern ausschließlich die staging bzw. marts Daten.
+
+### **4. Verwendete Technologien und Pipeline**
+
+1. **Die folgende Tabelle erläutert, welche Technologien für das Projekt genutzt wurden und begründet diese kurz.**
+
+| Technologie | Auswahl | Begründung |
+|---|---|---|---|
+| Cloud-Datenbank | **Azure SQL Database** (Free Offer, serverless, Auto-Pause) Keine Kosten, weitverbreitet und keine Kreditkarte nötig (Studentenabo). BigQuery wurde (mangels Kreditkarte) nicht verwendet. Die Snowflake-Trialversion ist zeitlich begrenzt. |
+| ELT vs. ETL | **ELT**, Rohschicht komplett als Text | Das Laden kann anhand der Ausgangsdaten nicht an fehlerhaften Werten scheitern. Typen und Bereinigung stehen nachvollziehbar in dbt (`try_cast`). |
+| Transformation | **dbt Core** mit `dbt-sqlserver` |  Kostenlos inkl. Tests, Lineage und Dokumentation. |
+| Datenmodell | **Sternschema** | Der Standard, nachvollziehbare Beziehungen. |
+| BI | **Power BI Desktop**, **Import-Modus** | Um die virtuellen Kerne der Azure-DB nicht unnötig zu verbrauchen, wird importiert, statt DirectQuery zu nutzen. |
+| CI | **GitHub Actions**, nur `dbt parse` | Es sind keine Zugangsdaten in GitHub nötig, und das Gratis-Kontingent der Datenbank bleibt unberührt. |
+| Ingestion | **Python** (pandas, SQLAlchemy, pyodbc) | Kostenlos, lokal und im Repository nachvollziehbar. |
+
+2. **Die Pipeline zur Projektumsetzung wird durch das folgende Flussdiagramm verdeutlicht.**
+
+# mach ich nachher
+
+> **Zu beachten:** MS Azure SQL ist zwar eine zeilenorientierte Datenbank statt einem Spaltenorientiertem Data Warehouse, aber dies wäre für den Projekt- und Datenumfang over the top gewesen. Anpassungen an ein Data Warehouse sind möglich.
+
+### **5. Der ELT-Prozess**
+
+Im Folgenden wird die Pipeline des vorangeganenen Punktes genauer erläutert.
+
+#### **5.1 Ingestion (Extract und Load)**
+
+- `ingestion/load_raw.py` liest die acht relevanten CSV-Rohdaten ein schreibt sie in das vorgegebene raw-Schema.
+- Alles Attribute werden als NVARCHAR (Text) mit der Länge des längsten vorkommenden Werts in die Cloud-Datenbank geladen. Die Zugangsdaten sind als Umgebungsvariablen angelegt. 
+- Alle Tabellen werden in jedem Durchlauf überschrieben.
+
+### **5.2 Staging (Transform 1/2)**
+
+Mittels den in `models/staging` aufgeführten Abfragen werden die geladenen Daten transformiert. Jede Transformation wird zur Sicherheit mit try_cast realisiert, während fehlerhafte Werte zu NULL. Die folgende Tabelle gibt eine kurze Beschreibung, was im konkreten getan wird.
+
+| View | Transformation |
+|---|---|
+| `models/staging/stg_customers.sql` | PLZ auf 5 Stellen aufgefüllt (führende Nullen), Spalten umbenannt |
+| `models/staging/stg_order_items.sql` | Preis und Fracht zu decimal(10,2), Positionsnummer zu Integers |
+| `models/staging/stg_order_payments.sql` | Raten und Betrag typisiert |
+| `models/staging/stg_order_reviews.sql` | Bewertung zu Ganzzahl, Zeitstempel zu datetime2 |
+| `models/staging/stg_orders.sql` | Zeitstempel zu datetime2, sprechende Namen (purchased_at, delivered_at, usw.) |
+| `models/staging/stg_product_category_translation.sql` | Kategorienamen umbenannt |
+| `models/staging/stg_products.sql` | Korrektur von "lenght" zu "length", Maße als Ganzzahl |
+| `models/staging/stg_sellers.sql` | Postleitzahl aufgefüllt, Spalten umbenannt |
+
+### **5.3 Sternschema (Transform 2/2)**
+
+Mittels den in `models/marts` aufgeführten Abfragen werden die  entwickelten Views nun zu den benötigten Fakten- und Dimensionstabellen für das Sternschema transformiert. Ebenso gibt die folgende Tabelle eine kurze Beschreibung, was im konkreten getan wird.
+
+| Mart | Granularität | Transformation |
+|---|---|---|
+| `models/marts/dim_customers.sql` | ein Käufer | Olist vergibt pro Bestellung eine neue customer_id. Nur auf Personenebene lassen sich Wiederkäufer zählen. Ort der letzten Bestellung, Anzahl Bestellungen, Datum der ersten Bestellung. |
+| `models/marts/dim_date.sql` | ein Tag | 1.096 Tage vom 2016-01-01 bis 2018-12-31, per SQL erzeugt. Schlüssel im Format yyyymmdd. |
+| `models/marts/dim_products.sql` | ein Produkt | Englische Kategorie über Übersetzungstabelle. Fehlende Kategorien werden zu unknown. Unterstriche aus Produktkategorienamen entfernt. Volumen als Zusatzspalte. |
+| `models/marts/dim_sellers.sql` | ein Verkäufer | Ort des Verkäufers. |
+| `models/marts/fct_order_items.sql` | eine Bestellposition | Produkt, Verkäufer, Preis, Fracht. |
+| `models/marts/fct_orders.sql` | eine Bestellung | Lieferkennzahlen, Verspätungsflags und -stufen, aggregierte Positionen und Zahlungen, aktuellste Bewertung. |
+
+**Weiteres zu fct_orders:**
+
+1. **Lieferzeiten:** in ganzzahligen Kalendertagen.
+2. **is_late:** als binäres Flag, wenn Lieferung nach voraussichtlichem Termin liegt.
+3. **delivery_status:** Pünktlich (bis zum voraussichtlichem Termin), 1-3 Tage zu spät, 4-7 Tage zu spät, 8≤ Tage zu spät, nicht geliefert.
+4. **Bewertung:** Bestellungen können mehrere Bewertungen haben, es wird stets die aktuellste verwendet
+
+> **Zu beachten:** Es ist eine Berücksichtigung von zwei Faktentabellen notwendig, da Bestellungen unterschiedliche Granularitäten aufweisen. Die Faktentabelle `models/marts/fct_orders.sql` enthält Informationen zu den konkreten Bestellungen selbst (z.B. Rechnungsbetrag und Zahlungsmethode). `models/marts/fct_order_items.sql` enthält hingegen Informationen zu Bestellpositionen, wie Produktkategorie der Artikel.
