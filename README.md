@@ -55,6 +55,7 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 ### **3. Datenbasis**
 
 Quelle: *Brazilian E-Commerce Public Dataset by Olist* ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)).
+Lizenz: CC BY-NC-SA 4.0 (Nicht kommerziell, Namensnennung, Weitergabe unter gleichen Bedingungen.)
 Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem Zeitraum September 2016 bis September 2018, wobei die Randmonate eine dünne Datenbasis aufweisen (siehe hierzu [Entscheidungen, Annahmen und Grenzen]). Währung ist der **brasialianische Real (R$)**.
 
 **Die einzelne Dateien sind im folgenden kurz beschrieben:**
@@ -70,7 +71,7 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 | `product_category_name_translation` | Kategorien Portugiesisch zu Englisch | 71 |
 | `olist_geolocation_dataset` | Geokoordinaten pro Postleitzahl | ca. 1 Mio., **nicht geladen** |
 
-**Wie die Dateien im relationalen Modell zusammenhängen ist durch folgende Abbildung beschrieben:**
+**Wie die Tabellen im relationalen Modell zusammenhängen ist durch folgende Abbildung beschrieben:**
 
 ![Relationales Modell der Daten](img/Olist-Datenzusammenhang.png)
 
