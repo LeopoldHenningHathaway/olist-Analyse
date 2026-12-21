@@ -186,6 +186,8 @@ wird eine HTML-Seite zur Dokumentation. Sie ist auf [GitHub-Pages](https://leopo
 
 Die Daten werden mittels Import-Modus aus der Cloud in Power BI geladen. Die folgende Abbildung zeigt das in Power BI aufgebaute Starschema.
 
+![Starschema](img/Star_Schema.png)
+
 Direkte Beziehungen von der fct_order_items Tabelle zu den Dimensionstabellen für die Käufer und Daten wurden entfernt, da zwei Faktentabellen zu mehrdeutigen Filtermöglichkeiten führen. Über den Zusammenhang von fct_orders und fct_order_items werden Filterungen wiederum ermöglicht.
 
 ### **7.2 Kennzeichen/Measure**
