@@ -1,6 +1,6 @@
 # olist-Analyse: End-to-End von Rohdaten zum Report
 
-End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E-Commerce Dataset** (rund 100.000 Bestellungen im Zeitraum 09/2016-09/2018). Die Rohdaten werden in eine **Azure SQL Database** geladen und mittels *dbt (data build tool)** zu einem Star-Schema aufbereitet (inkl. Tests und Dokumentation). Das Schema wird in einem (dreiseitigen) **Power-BI-Report** ausgewertet. Für das gesamte Projekt fielen keine Kosten an.
+End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E-Commerce Dataset** (rund 100.000 Bestellungen im Zeitraum 09/2016-09/2018). Die Rohdaten werden in eine **Azure SQL Database** geladen und mittels **dbt (data build tool)** zu einem Star-Schema aufbereitet (inkl. Tests und Dokumentation). Das Schema wird in einem (dreiseitigen) **Power-BI-Report** ausgewertet. Für das gesamte Projekt fielen keine Kosten an.
 
 ![Überblick über die Dashboards]
 
