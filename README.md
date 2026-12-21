@@ -6,16 +6,16 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 ## **Inhaltsverzeichnis**
 
-
 1. [Fragestellungen und Motivation](#1-fragestellungen-und-motivation)
-2. [Ergebnisübersicht]
-3. [Datenbasis]
+2. [Ergebnisübersicht](#2ergebnisübersicht)
+3. [Datenbasis](#3datenbasis)
 4. [Vorgehen und verwendete Technologien]
-5. [DER ELT-Prozess]
-6. [Tests, Dokumentation und CI]
-7. [Power BI]
-8. [Entscheidungen, Annahmen und Grenzen]
-9. [Ausblick]
+5. [DER ELT-Prozess](#5der-elt-prozess)
+6. [Tests, Dokumentation und CI](#6tests-dokumentation-und-ci)
+7. [Power BI](#7power-bi)
+8. [Entscheidungen, Annahmen und Grenzen](#8)
+9. [Ausblick](#9ausblick)
+10. [Kontakt](#10kontakt)
 
 ### **1. Fragestellungen und Motivation**
 
@@ -83,7 +83,7 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 
 | Technologie | Auswahl | Begründung |
 |---|---|---|
-| Cloud-Datenbank | **Azure SQL Database** (Free Offer, serverless, Auto-Pause) Keine Kosten, weitverbreitet und keine Kreditkarte nötig (Studentenabo). BigQuery wurde (mangels Kreditkarte) nicht verwendet. Die Snowflake-Trialversion ist zeitlich begrenzt. |
+| Cloud-Datenbank | **Azure SQL Database** | (Free Offer, serverless, Auto-Pause) Keine Kosten, weitverbreitet und keine Kreditkarte nötig (Studentenabo). BigQuery wurde (mangels Kreditkarte) nicht verwendet. Die Snowflake-Trialversion ist zeitlich begrenzt. |
 | ELT vs. ETL | **ELT**, Rohschicht komplett als Text | Das Laden kann anhand der Ausgangsdaten nicht an fehlerhaften Werten scheitern. Typen und Bereinigung stehen nachvollziehbar in dbt (`try_cast`). |
 | Transformation | **dbt Core** mit `dbt-sqlserver` |  Kostenlos inkl. Tests, Lineage und Dokumentation. |
 | Datenmodell | **Sternschema** | Der Standard, nachvollziehbare Beziehungen. |
@@ -146,14 +146,36 @@ Mittels den in `models/marts` aufgeführten Abfragen werden die  entwickelten Vi
 
 ## **6. Tests, Dokumentation und CI**
 
-### **6.1 Tests und Datenqualität**
+### **6.1 Tests**
 
+Das Projekt hat insgesamt 46 dbt-Tests, davon 29 für das Staging und 17 für die Erstellung der marts-Tabellen:
 
+- Eindeutigkeiten und not_null für Schlüsselattribute
+- Beziehungen zwischen allen Tabellen
+- Erlaubte Werte für Bestellstatus, Zahlart und Bewertung
+- Singular-Tests für zusammengesetze Schlüssel
+
+**Ergebnisse:**
+
+| Lauf | Ergebnis |
+|---|---|
+| Staging-Tests | 27 bestanden, 2 Warnungen, 0 Fehler (29 Tests) |
+| Marts (`dbt build`) | 6 Modelle und 17 Tests, alle bestanden (23 von 23) |
+
+**Zwei bekannte Warnungen:**
+
+Zwei Tests geben eine Warnung aus. Die Ursache liegt in der Qualität der Datenbasis. Folgend wird die Behandlung dessen dargestellt:
+
+- Die review_id ist nicht Eindeutig pro Bestellung: es wird nur die neuste Bewertung wird verwendet.
+- Es gibt Produkte ohne Kategorie: wurden der neuen Kategorie "unknown" zugeordnet.
+- Es gibt Produktkategorien ohne englische Übersetzung: Verwendung des portugiesischen.
+- Stornierte, nicht verfügbare oder mit null Position bestückte Bestellungen: wurden aus der Ermittlung des Umsatzes und der Bestellzahl exkludiert
 
 ### **6.2 Dokumentation und CI**
 
 -**Dokumentation:** mittels `dbt docs generate --static`
 wird eine HTML-Seite zur Dokumentation. Sie ist auf [GitHub-Pages](https://leopoldhenninghathaway.github.io/olist-Analyse/#!/test/test.olist.assert_fct_order_items_unique_key) zugänglich und zeigt den Lineage-Graph (vgl. unten) des Datenflusses von den Rohdaten über das Staging zu den marts. Ebenso sind dort die Transformationsabfragen und entstehenden Views/Tabellen zu sehen.
+
 -**Continous Integration:** Bei jedem Push/Pull wird durch GitHub Actions `dbt parse` ausgelöst. Dieses prüft die Syntax, Abhängigkeiten und Verweise ohne Azure-Datenbankverbindung, da diese jedes mal die virtuellen Kerne verbrauchen würden.
 
 ![Lineage-Graph der Daten](img/Lineage-Graph.png)
@@ -214,7 +236,7 @@ Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu 
 - Liniendiagramm: Verspätungsquote pro Monat ab Januar 2017. Hier wurde 2016 bewusst exkludiert, da hier mutmaßlich das Geschäft anlief bzw. dort sehr hohe Werte um die 90% waren, weshalb die Y-Achse komplett verzerrt wäre.
 - Balkendiagramm: Verspätungsquote nach Bundesstaat (mit mindestens 1.000 Bestellungen)
 
-![Lieferung und Kundenzufriedenheit](img/Lieferung und Kundenzufriedenheit.png)
+![Lieferung und Kundenzufriedenheit](img/Lieferung_und_Kundenzufriedenheit.png)
 
 **Seite 3: Produkte, Verkäufer & Kunden.** *Was wird von wem, an wen, verkauft?*
 
@@ -222,4 +244,10 @@ Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu 
 - Tabelle: Top-25-Produktkategorien im Vergleich nach Umsatz, Bestellungen, durchschnittliche Bewertung und Verspätungsquoten (Bedingte Formation nach Umsatz und Bewertung).
 - Bestellungen nach Hauptzahlart und Top-10-Verkäuferstandorte nach Umsatz.
 
-![Produkte Verkäufer und Kunden](img/Produkte Verkäufer und Kunden.png)
+![Produkte_Verkäufer_und_Kunden](img/Produkte Verkäufer und Kunden.png)
+
+## **8. Entscheidungen, Annahmen und Grenzen**
+
+## **9. Ausblick**
+
+## **10. Kontakt**
