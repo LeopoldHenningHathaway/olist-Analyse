@@ -54,7 +54,7 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 1. Verspätete Lieferungen gehen mit sinkender Kundenbewertung einher. Während die Durchschnittliche Bewertung bei 4,1 und damit unter dem Wert für pünktliche Lieferungen (4,3) liegt, sorgt eine Lieferverzögerung von 1 bis 3 Tagen zu einer Bewertung von 3,3. Bei 4 bis 7 Tagen an Verzögerung halbiert sich die Bewertung fast auf 2,1. Insgesamt sind 13,9% aller Bewertungen als schlecht (maximal 2 von 5) zu bewerten.
 2. Die Verspätungsquote ist weder zeitlich noch regional gleichmäßig um einen Grundwert verteilt. Zeitlich bilden sich Spitzen im April und November 2017 sowie März und Mai 2018. Die Spitze im November 2017 kann durch Black Friday erklärt werden, da dies auch der umsatzstärkste Monat war. Die höchsten Verspätungsquoten traten in Ceará (CE), Bahia (BA), Rio de Janeiro (RJ), Espírito Santo (ES), Pernambuco (PE) auf.
 3. Kundenbindung (gemessen an der Wiederkaufrate) ist mit 3,1% als sehr gering zu bezeichnen (hier wären konkrete Marketingmaßnahmen denkbar).
-4. Auf Kundenseite wird der Umsatz überwiegend aus São Paulo (SP),RJ und Minas Gerais (MG) generiert. Auf Verkäuferseite dominiert SP mit [WERT], alle restlichen Bundesstaaten erzielen (weit) weniger als R$2 Mio. Umsatz.
+4. Auf Kundenseite wird der Umsatz überwiegend aus São Paulo (SP),RJ und Minas Gerais (MG) generiert. Auf Verkäuferseite dominiert SP, alle restlichen Bundesstaaten erzielen (weit) weniger als R$2 Mio. Umsatz.
 5. Die Produktkategorien health beauty, watches gifts und bed bath table erzielen jeweils mehr als eine Million R$ Umsatz. Während die Kundenbewertungen über die meisten Kategorien hinweg ein relativ homogenes Niveau (ca. 4,0) aufweisen, zeigt sich  bei office furniture eine niedrigere Zufriedenheit (3,6).
 6. Als Hauptzahlart dominieren Kreditkartenzahlungen (ca. 75.000 Bestellungen), gefolgt von "boleto",einem "Kauf auf Vorkasse" Konzept (ca. 20.000 Bestellungen).
 
@@ -64,7 +64,7 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 Quelle: *Brazilian E-Commerce Public Dataset by Olist* ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)).
 Lizenz: CC BY-NC-SA 4.0 (Nicht kommerziell, Namensnennung, Weitergabe unter gleichen Bedingungen.)
-Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem Zeitraum September 2016 bis September 2018, wobei die Randmonate eine dünne Datenbasis aufweisen. Währung ist der **brasialianische Real (R$)**.
+Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem Zeitraum September 2016 bis September 2018, wobei die Randmonate eine dünne Datenbasis aufweisen. Währung ist der **brasilianische Real (R$)**.
 
 **Die einzelne Dateien sind im folgenden kurz beschrieben:**
 | Datei | Inhalt | Zeilen |
