@@ -7,15 +7,15 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 ## **Inhaltsverzeichnis**
 
 1. [Fragestellungen und Motivation](#1-fragestellungen-und-motivation)
-2. [Ergebnisübersicht](#2ergebnisübersicht)
-3. [Datenbasis](#3datenbasis)
+2. [Ergebnisübersicht](#2-ergebnisübersicht)
+3. [Datenbasis](#3-datenbasis)
 4. [Vorgehen und verwendete Technologien]
-5. [DER ELT-Prozess](#5der-elt-prozess)
-6. [Tests, Dokumentation und CI](#6tests-dokumentation-und-ci)
-7. [Power BI](#7power-bi)
-8. [Entscheidungen, Annahmen und Grenzen](#8)
-9. [Ausblick](#9ausblick)
-10. [Kontakt](#10kontakt)
+5. [DER ELT-Prozess](#5-der-elt-prozess)
+6. [Tests, Dokumentation und CI](#6-tests-dokumentation-und-ci)
+7. [Power BI](#7-power-bi)
+8. [Entscheidungen und Grenzen](#8-entscheidungen-und-grenzen)
+9. [Ausblick](#9-ausblick)
+10. [Kontakt](#10-kontakt)
 
 ### **1. Fragestellungen und Motivation**
 
@@ -26,7 +26,6 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
     1. Eine vollständige End-to-End Datenkette (von Rohdaten über Ingestion, Transformation, Test/Dokumentation bis Visualisierung) im Bereich Data Analysis/Business Intelligence umsetzen, um ein Referenzprojekt für Recruiter zu haben.
     2. Dies möglichst Kostengünstig und transparent umsetzen.
 
-  
 ### **2. Ergebnisübersicht**
 
 | Kennzahl | Wert |
@@ -77,7 +76,7 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 
 > **Zu beachten:** Im Repository liegen keine Rohdaten (da diese frei zugänglich sind), sondern ausschließlich die staging bzw. marts Daten.
 
-### **4. Verwendete Technologien und Pipeline**
+### **4. Verwendete Technologien und Vorgehen**
 
 1. **Die folgende Tabelle erläutert, welche Technologien für das Projekt genutzt wurden und begründet diese kurz.**
 
@@ -91,9 +90,9 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 | CI | **GitHub Actions**, nur `dbt parse` | Es sind keine Zugangsdaten in GitHub nötig, und das Gratis-Kontingent der Datenbank bleibt unberührt. |
 | Ingestion | **Python** (pandas, SQLAlchemy, pyodbc) | Kostenlos, lokal und im Repository nachvollziehbar. |
 
-2. **Die Pipeline zur Projektumsetzung wird durch das folgende Flussdiagramm verdeutlicht.**
+1. **Das Vorgehen zur Projektumsetzung wird durch das folgende Abbildung verdeutlicht.**
 
-# mach ich nachher
+![Vorgehen](img/Vorgehen.png)
 
 > **Zu beachten:** MS Azure SQL ist zwar eine zeilenorientierte Datenbank statt einem Spaltenorientiertem Data Warehouse, aber dies wäre für den Projekt- und Datenumfang over the top gewesen. Anpassungen an ein Data Warehouse sind möglich.
 
@@ -113,14 +112,14 @@ Mittels den in `models/staging` aufgeführten Abfragen werden die geladenen Date
 
 | View | Transformation |
 |---|---|
-| `models/staging/stg_customers.sql` | PLZ auf 5 Stellen aufgefüllt (führende Nullen), Spalten umbenannt |
-| `models/staging/stg_order_items.sql` | Preis und Fracht zu decimal(10,2), Positionsnummer zu Integers |
-| `models/staging/stg_order_payments.sql` | Raten und Betrag typisiert |
-| `models/staging/stg_order_reviews.sql` | Bewertung zu Ganzzahl, Zeitstempel zu datetime2 |
-| `models/staging/stg_orders.sql` | Zeitstempel zu datetime2, sprechende Namen (purchased_at, delivered_at, usw.) |
-| `models/staging/stg_product_category_translation.sql` | Kategorienamen umbenannt |
-| `models/staging/stg_products.sql` | Korrektur von "lenght" zu "length", Maße als Ganzzahl |
-| `models/staging/stg_sellers.sql` | Postleitzahl aufgefüllt, Spalten umbenannt |
+| `stg_customers.sql` | PLZ auf 5 Stellen aufgefüllt (führende Nullen), Spalten umbenannt |
+| `stg_order_items.sql` | Preis und Fracht zu decimal(10,2), Positionsnummer zu Integers |
+| `stg_order_payments.sql` | Raten und Betrag typisiert |
+| `stg_order_reviews.sql` | Bewertung zu Ganzzahl, Zeitstempel zu datetime2 |
+| `stg_orders.sql` | Zeitstempel zu datetime2, sprechende Namen (purchased_at, delivered_at, usw.) |
+| `stg_product_category_translation.sql` | Kategorienamen umbenannt |
+| `stg_products.sql` | Korrektur von "lenght" zu "length", Maße als Ganzzahl |
+| `stg_sellers.sql` | Postleitzahl aufgefüllt, Spalten umbenannt |
 
 ### **5.3 Sternschema (Transform 2/2)**
 
@@ -128,12 +127,12 @@ Mittels den in `models/marts` aufgeführten Abfragen werden die  entwickelten Vi
 
 | Mart | Granularität | Transformation |
 |---|---|---|
-| `models/marts/dim_customers.sql` | ein Käufer | Olist vergibt pro Bestellung eine neue customer_id. Nur auf Personenebene lassen sich Wiederkäufer zählen. Ort der letzten Bestellung, Anzahl Bestellungen, Datum der ersten Bestellung. |
-| `models/marts/dim_date.sql` | ein Tag | 1.096 Tage vom 2016-01-01 bis 2018-12-31, per SQL erzeugt. Schlüssel im Format yyyymmdd. |
-| `models/marts/dim_products.sql` | ein Produkt | Englische Kategorie über Übersetzungstabelle. Fehlende Kategorien werden zu unknown. Unterstriche aus Produktkategorienamen entfernt. Volumen als Zusatzspalte. |
-| `models/marts/dim_sellers.sql` | ein Verkäufer | Ort des Verkäufers. |
-| `models/marts/fct_order_items.sql` | eine Bestellposition | Produkt, Verkäufer, Preis, Fracht. |
-| `models/marts/fct_orders.sql` | eine Bestellung | Lieferkennzahlen, Verspätungsflags und -stufen, aggregierte Positionen und Zahlungen, aktuellste Bewertung. |
+| `dim_customers.sql` | ein Käufer | Olist vergibt pro Bestellung eine neue customer_id. Nur auf Personenebene lassen sich Wiederkäufer zählen. Ort der letzten Bestellung, Anzahl Bestellungen, Datum der ersten Bestellung. |
+| `dim_date.sql` | ein Tag | 1.096 Tage vom 2016-01-01 bis 2018-12-31, per SQL erzeugt. Schlüssel im Format yyyymmdd. |
+| `dim_products.sql` | ein Produkt | Englische Kategorie über Übersetzungstabelle. Fehlende Kategorien werden zu unknown. Unterstriche aus Produktkategorienamen entfernt. Volumen als Zusatzspalte. |
+| `dim_sellers.sql` | ein Verkäufer | Ort des Verkäufers. |
+| `fct_order_items.sql` | eine Bestellposition | Produkt, Verkäufer, Preis, Fracht. |
+| `fct_orders.sql` | eine Bestellung | Lieferkennzahlen, Verspätungsflags und -stufen, aggregierte Positionen und Zahlungen, aktuellste Bewertung. |
 
 **Weiteres zu fct_orders:**
 
@@ -184,7 +183,17 @@ wird eine HTML-Seite zur Dokumentation. Sie ist auf [GitHub-Pages](https://leopo
 
 ### **7.1 Das Datenmodell**
 
-Die Daten werden mittels Import-Modus aus der Cloud in Power BI geladen. Die folgende Abbildung zeigt das in Power BI aufgebaute Starschema.
+Die sechs Tabekllen werden mittels Import-Modus aus der Cloud in Power BI geladen. Es werden fünf Beziehungen, jeweils viele-zu-eins mit einfacher Filterrichtung, aufgebaut.
+ 
+| Von (viele) | Nach (eins) |
+|---|---|
+| `fct_orders[customer_key]` | `dim_customers[customer_key]` |
+| `fct_orders[purchase_date_key]` | `dim_date[date_key]` |
+| `fct_order_items[order_id]` | `fct_orders[order_id]` |
+| `fct_order_items[product_key]` | `dim_products[product_key]` |
+| `fct_order_items[seller_key]` | `dim_sellers[seller_key]` |
+
+Die folgende Abbildung zeigt das in Power BI aufgebaute Starschema.
 
 ![Starschema](img/Star_Schema.png)
 
@@ -248,7 +257,22 @@ Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu 
 
 ![Produkte Verkäufer undKunden](img/Produkte_Verkäufer_und _Kunden.png)
 
-## **8. Entscheidungen, Annahmen und Grenzen**
+## **8. Entscheidungen und Grenzen**
+
+### **8.1 Bewusste Entscheidungen**
+
+-**Randmonate bleiben sichtbar.** In 2016 gab es nur wenige Bestellungen, während der Datensatz ab September 2018 abbricht. Der Absturz im Umsatzdiagramm ist ein Datenartefakt und kein Umsatzeinbruch. Die Monate wurden bewusst nicht exkludiert.
+-**Liniendiagramm auf Seite 2 ohne 2016.** Die Verspätungsquote steigt in den Monaten mit wenigen Bestellungen stark und würde die Skalierung der Y-Achse bestimmen. Das Liniendiagramm beginnt deshalb im Januar 2017.
+-**Umsatz** ist der Warenwert der Verkäufer ohne Versand und Stornos.
+-**Die durchschnittliche Lieferdauer** wird über Positionen gemittelt. Bei Bestellungen mit mehreren Artikeln zählt diese etwas mehr.
+-**Wiederkaufrate** bezieht sich generell auf erneute Bestellungen, nicht auf einen (definierbaren) Zeitraum.
+
+### **8.2 Grenzen**
+
+-**Zusammenhang statt Ursache** Die Ergebnisse zu Verspätungen und Bewertungen sind Beobachtungen und keine Ursache-Wirkungs-Nachweise.
+-**Kein Power-BI-Service:**Mit dem Hochschulaccount ist eine Veröffentlichung nicht möglich, weshalb die Dashboards als PDF exportiert werden.
+-**Begrenzte Infrastruktur:** Die Cloud-Datenbank läuft auf einem Hochschulacccount, welcher an begrenzte Rechen- und Laufzeit geknüpft. Dokumentation, Readme und Exporte sind dauerhafte Nachweise.
+-**Power BI Desktop nur auf Windows:** der Autor arbeitet auf einem MacBook Air M2, auf welchem auch der ELT-Prozess vollzogen wurde. Mittels UTM-Virtual-Machine wurde Windows 11 für ARM emuliert. Dank der Cloud-Datenbank war der Datentransfer einfach umzusetzen.
 
 ## **9. Ausblick**
 
