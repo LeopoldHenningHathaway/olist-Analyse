@@ -4,16 +4,16 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 ## **Inhaltsverzeichnis**
 
-[**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
-[**2. Ergebnisübersicht**](#2-ergebnisübersicht)
-[**3. Datenbasis**](#3-datenbasis)
-[**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
-[**5. Der ELT-Prozess**](#5-der-elt-prozess)
-[**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
-[**7. Power BI**](#7-power-bi)
-[**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
-[**9. Ausblick**](#9-ausblick)
-[**10. Kontakt**](#10-kontakt)
+-[**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
+-[**2. Ergebnisübersicht**](#2-ergebnisübersicht)
+-[**3. Datenbasis**](#3-datenbasis)
+-[**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
+-[**5. Der ELT-Prozess**](#5-der-elt-prozess)
+-[**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
+-[**7. Power BI**](#7-power-bi)
+-[**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
+-[**9. Ausblick**](#9-ausblick)
+-[**10. Kontakt**](#10-kontakt)
 
 ### **1. Fragestellungen und Motivation**
 
