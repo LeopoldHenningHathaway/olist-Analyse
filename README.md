@@ -246,10 +246,22 @@ Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu 
 - Tabelle: Top-25-Produktkategorien im Vergleich nach Umsatz, Bestellungen, durchschnittliche Bewertung und Verspätungsquoten (Bedingte Formation nach Umsatz und Bewertung).
 - Bestellungen nach Hauptzahlart und Top-10-Verkäuferstandorte nach Umsatz.
 
-![Produkte_Verkäufer_und_Kunden](img/Produkte Verkäufer und Kunden.png)
+![Produkte Verkäufer undKunden](img/Produkte_Verkäufer_und _Kunden.png)
 
 ## **8. Entscheidungen, Annahmen und Grenzen**
 
 ## **9. Ausblick**
 
+Mögliche und geplante Erweiterungen (Reihenfolge ungleich Priorität):
+
+- **Kohorten- und Wiederkaufanalyse:** Wie viele Kunden eines Erstkaufs kehren zurück? dbt-Modell und Heatmap.
+- **Clusteranalyse:** Gruppenfindung ähnlichen Kunden und Verkäufern.
+- **Prognose von Lieferverspätungen:** Klassifikationsmodell mit Attributen, die zum Kaufzeitpunkt bekannt sind (Entfernung Kunde-Verkäufer, Produkt, Wochentag).
+- **Imputation:** der fehlenden Produktkategorien.
+- **Weitere Dashboard-Seiten:** Vertiefte Auswertungsdimensionen, wie Umsatz und Versand nach Region und Produktkategorien (kombiniert), Verkäufer-Performance
+
 ## **10. Kontakt**
+
+Autor: Leon Gerlach, M. Sc. (Wirtschaftsinformatik, Schwerpunkt Datenanalyse)
+
+- E-Mail: lgweimar@gmail.com
