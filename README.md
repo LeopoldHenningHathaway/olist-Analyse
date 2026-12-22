@@ -4,28 +4,16 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 ## **Inhaltsverzeichnis**
 
-- [olist-Analyse: End-to-End von Rohdaten zum Report](#olist-analyse-end-to-end-von-rohdaten-zum-report)
-  - [**Inhaltsverzeichnis**](#inhaltsverzeichnis)
-    - [**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
-    - [**2. Ergebnisübersicht**](#2-ergebnisübersicht)
-    - [**3. Datenbasis**](#3-datenbasis)
-    - [**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
-    - [**5. Der ELT-Prozess**](#5-der-elt-prozess)
-      - [**5.1 Ingestion (Extract und Load)**](#51-ingestion-extract-und-load)
-    - [**5.2 Staging (Transform 1/2)**](#52-staging-transform-12)
-    - [**5.3 Sternschema (Transform 2/2)**](#53-sternschema-transform-22)
-  - [**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
-    - [**6.1 Tests**](#61-tests)
-    - [**6.2 Dokumentation und CI**](#62-dokumentation-und-ci)
-  - [**7. Power BI**](#7-power-bi)
-    - [**7.1 Das Datenmodell**](#71-das-datenmodell)
-    - [**7.2 Kennzeichen/Measure**](#72-kennzeichenmeasure)
-    - [**7.3 Die Dashboards**](#73-die-dashboards)
-  - [**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
-    - [**8.1 Bewusste Entscheidungen**](#81-bewusste-entscheidungen)
-    - [**8.2 Grenzen**](#82-grenzen)
-  - [**9. Ausblick**](#9-ausblick)
-  - [**10. Kontakt**](#10-kontakt)
+[**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
+[**2. Ergebnisübersicht**](#2-ergebnisübersicht)
+[**3. Datenbasis**](#3-datenbasis)
+[**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
+[**5. Der ELT-Prozess**](#5-der-elt-prozess)
+[**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
+[**7. Power BI**](#7-power-bi)
+[**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
+[**9. Ausblick**](#9-ausblick)
+[**10. Kontakt**](#10-kontakt)
 
 ### **1. Fragestellungen und Motivation**
 
