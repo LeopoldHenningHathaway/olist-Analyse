@@ -4,18 +4,30 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 ## **Inhaltsverzeichnis**
 
-[**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
-[**2. Ergebnisübersicht**](#2-ergebnisübersicht)
-[**3. Datenbasis**](#3-datenbasis)
-[**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
-[**5. Der ELT-Prozess**](#5-der-elt-prozess)
-[**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
-[**7. Power BI**](#7-power-bi)
-[**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
-[**9. Ausblick**](#9-ausblick)
-[**10. Kontakt**](#10-kontakt)
+- [olist-Analyse: End-to-End von Rohdaten zum Report](#olist-analyse-end-to-end-von-rohdaten-zum-report)
+  - [**Inhaltsverzeichnis**](#inhaltsverzeichnis)
+  - [**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
+  - [**2. Ergebnisübersicht**](#2-ergebnisübersicht)
+  - [**3. Datenbasis**](#3-datenbasis)
+  - [**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
+  - [**5. Der ELT-Prozess**](#5-der-elt-prozess)
+    - [**5.1 Ingestion (Extract und Load)**](#51-ingestion-extract-und-load)
+    - [**5.2 Staging (Transform 1/2)**](#52-staging-transform-12)
+    - [**5.3 Sternschema (Transform 2/2)**](#53-sternschema-transform-22)
+  - [**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
+    - [**6.1 Tests**](#61-tests)
+    - [**6.2 Dokumentation und CI**](#62-dokumentation-und-ci)
+  - [**7. Power BI**](#7-power-bi)
+    - [**7.1 Das Datenmodell**](#71-das-datenmodell)
+    - [**7.2 Kennzeichen/Measure**](#72-kennzeichenmeasure)
+    - [**7.3 Die Dashboards**](#73-die-dashboards)
+  - [**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
+    - [**8.1 Bewusste Entscheidungen**](#81-bewusste-entscheidungen)
+    - [**8.2 Grenzen**](#82-grenzen)
+  - [**9. Ausblick**](#9-ausblick)
+  - [**10. Kontakt**](#10-kontakt)
 
-### **1. Fragestellungen und Motivation**
+## **1. Fragestellungen und Motivation**
 
 1. **Zwei Leitfragen**
     1. Wo und wann treten Lieferverzögerungen auf, wie entwickeln sich diese im Zeitverlauf und inwiefern ist ein Zusammenhang zur Kundenzufriedenheit zu erfassen.
@@ -23,7 +35,7 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 2. **Motivation**
     1. Eine vollständige End-to-End Datenkette (von Rohdaten über Ingestion, Transformation, Test/Dokumentation bis Visualisierung) im Bereich Data Analysis/Business Intelligence umsetzen, um ein Referenzprojekt für Recruiter zu haben. Dies möglichst Kostengünstig und transparent umsetzen.
 
-### **2. Ergebnisübersicht**
+## **2. Ergebnisübersicht**
 
 | Kennzahl | Wert |
 |---|---|
@@ -48,7 +60,7 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 > **Zu beachten:** sei, dass die Auswertungen Zusammenhänge in den Daten aufzeigen. Sie stellen keine (statistisch) gesicherten Ursache-Wirkungs-Beziehungen dar und vernachlässigen nicht erhobene Daten wie Erwartungshaltung oder (einzelne) Produktmängel.
  
-### **3. Datenbasis**
+## **3. Datenbasis**
 
 Quelle: *Brazilian E-Commerce Public Dataset by Olist* ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)).
 Lizenz: CC BY-NC-SA 4.0 (Nicht kommerziell, Namensnennung, Weitergabe unter gleichen Bedingungen.)
@@ -73,9 +85,9 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 
 > **Zu beachten:** Im Repository liegen keine Rohdaten (da diese frei zugänglich sind), sondern ausschließlich die staging bzw. marts Daten.
 
-### **4. Verwendete Technologien und Vorgehen**
+## **4. Verwendete Technologien und Vorgehen**
 
-1. **Die folgende Tabelle erläutert, welche Technologien für das Projekt genutzt wurden und begründet diese kurz.**
+**Die folgende Tabelle erläutert, welche Technologien für das Projekt genutzt wurden und begründet diese kurz.**
 
 | Technologie | Auswahl | Begründung |
 |---|---|---|
@@ -93,11 +105,11 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 
 > **Zu beachten:** MS Azure SQL ist zwar eine zeilenorientierte Datenbank statt einem Spaltenorientiertem Data Warehouse, aber dies wäre für den Projekt- und Datenumfang over the top gewesen. Anpassungen an ein Data Warehouse sind möglich.
 
-### **5. Der ELT-Prozess**
+## **5. Der ELT-Prozess**
 
 Im Folgenden wird die Extract-Load-Transform-Pipeline genauer erläutert.
 
-#### **5.1 Ingestion (Extract und Load)**
+### **5.1 Ingestion (Extract und Load)**
 
 - `ingestion/load_raw.py` liest die acht relevanten CSV-Rohdaten ein schreibt sie in das vorgegebene raw-Schema.
 - Alles Attribute werden als NVARCHAR (Text) mit der Länge des längsten vorkommenden Werts in die Cloud-Datenbank geladen. Die Zugangsdaten sind als Umgebungsvariablen angelegt. 
@@ -252,7 +264,7 @@ Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu 
 - Tabelle: Top-25-Produktkategorien im Vergleich nach Umsatz, Bestellungen, durchschnittliche Bewertung und Verspätungsquoten (Bedingte Formation nach Umsatz und Bewertung).
 - Bestellungen nach Hauptzahlart und Top-10-Verkäuferstandorte nach Umsatz.
 
-![Produkte Verkäufer undKunden](img/Produkte_Verkäufer_und _Kunden.png)
+![Produkte Verkäufer und Kunden](img/Produkte_Verkäufer_und_Kunden.png)
 
 Der Report ist auch als [PDF](olist-analyse.pdf) verfügbar.
 
@@ -274,7 +286,7 @@ Der Report ist auch als [PDF](olist-analyse.pdf) verfügbar.
 
 **Zusammenhang statt Ursache** Die Ergebnisse zu Verspätungen und Bewertungen sind Beobachtungen und keine Ursache-Wirkungs-Nachweise.
 
-**Kein Power-BI-Service:**Mit dem Hochschulaccount ist eine Veröffentlichung nicht möglich, weshalb die Dashboards als PDF exportiert werden.
+**Kein Power-BI-Service:** Mit dem Hochschulaccount ist eine Veröffentlichung nicht möglich, weshalb die Dashboards als PDF exportiert werden.
 
 **Begrenzte Infrastruktur:** Die Cloud-Datenbank läuft auf einem Hochschulacccount, welcher an begrenzte Rechen- und Laufzeit geknüpft. Dokumentation, Readme und Exporte sind dauerhafte Nachweise.
 
