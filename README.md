@@ -4,16 +4,16 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 ## **Inhaltsverzeichnis**
 
--[**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
--[**2. Ergebnisübersicht**](#2-ergebnisübersicht)
--[**3. Datenbasis**](#3-datenbasis)
--[**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
--[**5. Der ELT-Prozess**](#5-der-elt-prozess)
--[**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
--[**7. Power BI**](#7-power-bi)
--[**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
--[**9. Ausblick**](#9-ausblick)
--[**10. Kontakt**](#10-kontakt)
+[**1. Fragestellungen und Motivation**](#1-fragestellungen-und-motivation)
+[**2. Ergebnisübersicht**](#2-ergebnisübersicht)
+[**3. Datenbasis**](#3-datenbasis)
+[**4. Verwendete Technologien und Vorgehen**](#4-verwendete-technologien-und-vorgehen)
+[**5. Der ELT-Prozess**](#5-der-elt-prozess)
+[**6. Tests, Dokumentation und CI**](#6-tests-dokumentation-und-ci)
+[**7. Power BI**](#7-power-bi)
+[**8. Entscheidungen und Grenzen**](#8-entscheidungen-und-grenzen)
+[**9. Ausblick**](#9-ausblick)
+[**10. Kontakt**](#10-kontakt)
 
 ### **1. Fragestellungen und Motivation**
 
@@ -52,7 +52,7 @@ End-to-End Data Analytics-Projekt auf dem frei zugänglichen **Brazilian Olist E
 
 Quelle: *Brazilian E-Commerce Public Dataset by Olist* ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)).
 Lizenz: CC BY-NC-SA 4.0 (Nicht kommerziell, Namensnennung, Weitergabe unter gleichen Bedingungen.)
-Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem Zeitraum September 2016 bis September 2018, wobei die Randmonate eine dünne Datenbasis aufweisen (siehe hierzu [Entscheidungen, Annahmen und Grenzen]). Währung ist der **brasialianische Real (R$)**.
+Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem Zeitraum September 2016 bis September 2018, wobei die Randmonate eine dünne Datenbasis aufweisen. Währung ist der **brasialianische Real (R$)**.
 
 **Die einzelne Dateien sind im folgenden kurz beschrieben:**
 | Datei | Inhalt | Zeilen |
@@ -87,7 +87,7 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 | CI | **GitHub Actions**, nur `dbt parse` | Es sind keine Zugangsdaten in GitHub nötig, und das Gratis-Kontingent der Datenbank bleibt unberührt. |
 | Ingestion | **Python** (pandas, SQLAlchemy, pyodbc) | Kostenlos, lokal und im Repository nachvollziehbar. |
 
-1. **Das Vorgehen zur Projektumsetzung wird durch das folgende Abbildung verdeutlicht.**
+**Das Vorgehen zur Projektumsetzung wird durch das folgende Abbildung verdeutlicht.**
 
 ![Vorgehen](img/Vorgehen.png)
 
@@ -95,7 +95,7 @@ Enthält anonymisierte E-Commerce Daten des digitalen Olist Marktplatzes aus dem
 
 ### **5. Der ELT-Prozess**
 
-Im Folgenden wird die Pipeline des vorangeganenen Punktes genauer erläutert.
+Im Folgenden wird die Extract-Load-Transform-Pipeline genauer erläutert.
 
 #### **5.1 Ingestion (Extract und Load)**
 
@@ -105,7 +105,7 @@ Im Folgenden wird die Pipeline des vorangeganenen Punktes genauer erläutert.
 
 ### **5.2 Staging (Transform 1/2)**
 
-Mittels den in `models/staging` aufgeführten Abfragen werden die geladenen Daten transformiert. Jede Transformation wird zur Sicherheit mit try_cast realisiert, während fehlerhafte Werte zu NULL. Die folgende Tabelle gibt eine kurze Beschreibung, was im konkreten getan wird.
+Mittels den in `models/staging` aufgeführten Abfragen werden die geladenen Daten transformiert. Jede Transformation wird zur Sicherheit mit try_cast realisiert, während fehlerhafte Werte zu NULL werden. Die folgende Tabelle gibt eine kurze Beschreibung, was im konkreten getan wird.
 
 | View | Transformation |
 |---|---|
@@ -162,17 +162,17 @@ Das Projekt hat insgesamt 46 dbt-Tests, davon 29 für das Staging und 17 für di
 
 Zwei Tests geben eine Warnung aus. Die Ursache liegt in der Qualität der Datenbasis. Folgend wird die Behandlung dessen dargestellt:
 
-- Die review_id ist nicht Eindeutig pro Bestellung: es wird nur die neuste Bewertung wird verwendet.
+- Die review_id ist nicht Eindeutig pro Bestellung: es wird nur die neuste Bewertung verwendet.
 - Es gibt Produkte ohne Kategorie: wurden der neuen Kategorie "unknown" zugeordnet.
 - Es gibt Produktkategorien ohne englische Übersetzung: Verwendung des portugiesischen.
 - Stornierte, nicht verfügbare oder mit null Position bestückte Bestellungen: wurden aus der Ermittlung des Umsatzes und der Bestellzahl exkludiert
 
 ### **6.2 Dokumentation und CI**
 
--**Dokumentation:** mittels `dbt docs generate --static`
+**Dokumentation:** mittels `dbt docs generate --static`
 wird eine HTML-Seite zur Dokumentation. Sie ist auf [GitHub-Pages](https://leopoldhenninghathaway.github.io/olist-Analyse/#!/test/test.olist.assert_fct_order_items_unique_key) zugänglich und zeigt den Lineage-Graph (vgl. unten) des Datenflusses von den Rohdaten über das Staging zu den marts. Ebenso sind dort die Transformationsabfragen und entstehenden Views/Tabellen zu sehen.
 
--**Continous Integration:** Bei jedem Push/Pull wird durch GitHub Actions `dbt parse` ausgelöst. Dieses prüft die Syntax, Abhängigkeiten und Verweise ohne Azure-Datenbankverbindung, da diese jedes mal die virtuellen Kerne verbrauchen würden.
+**Continous Integration:** Bei jedem Push/Pull wird durch GitHub Actions `dbt parse` ausgelöst. Dieses prüft die Syntax, Abhängigkeiten und Verweise ohne Azure-Datenbankverbindung, da diese jedes mal die virtuellen Kerne verbrauchen würden.
 
 ![Lineage-Graph der Daten](img/Lineage-Graph.png)
 
@@ -254,22 +254,31 @@ Jegliche Divisionen wurden mit `DIVIDE` durchgeführt, um Divisionen durch 0 zu 
 
 ![Produkte Verkäufer undKunden](img/Produkte_Verkäufer_und _Kunden.png)
 
+Der Report ist auch als [PDF](olist-analyse.pdf) verfügbar.
+
 ## **8. Entscheidungen und Grenzen**
 
 ### **8.1 Bewusste Entscheidungen**
 
--**Randmonate bleiben sichtbar.** In 2016 gab es nur wenige Bestellungen, während der Datensatz ab September 2018 abbricht. Der Absturz im Umsatzdiagramm ist ein Datenartefakt und kein Umsatzeinbruch. Die Monate wurden bewusst nicht exkludiert.
--**Liniendiagramm auf Seite 2 ohne 2016.** Die Verspätungsquote steigt in den Monaten mit wenigen Bestellungen stark und würde die Skalierung der Y-Achse bestimmen. Das Liniendiagramm beginnt deshalb im Januar 2017.
--**Umsatz** ist der Warenwert der Verkäufer ohne Versand und Stornos.
--**Die durchschnittliche Lieferdauer** wird über Positionen gemittelt. Bei Bestellungen mit mehreren Artikeln zählt diese etwas mehr.
--**Wiederkaufrate** bezieht sich generell auf erneute Bestellungen, nicht auf einen (definierbaren) Zeitraum.
+**Randmonate bleiben sichtbar.** In 2016 gab es nur wenige Bestellungen, während der Datensatz ab September 2018 abbricht. Der Absturz im Umsatzdiagramm ist ein Datenartefakt und kein Umsatzeinbruch. Die Monate wurden bewusst nicht exkludiert.
+
+**Liniendiagramm auf Seite 2 ohne 2016.** Die Verspätungsquote steigt in den Monaten mit wenigen Bestellungen stark und würde die Skalierung der Y-Achse bestimmen. Das Liniendiagramm beginnt deshalb im Januar 2017.
+
+**Umsatz** ist der Warenwert der Verkäufer ohne Versand und Stornos.
+
+**Die durchschnittliche Lieferdauer** wird über Positionen gemittelt. Bei Bestellungen mit mehreren Artikeln zählt diese etwas mehr.
+
+**Wiederkaufrate** bezieht sich generell auf erneute Bestellungen, nicht auf einen (definierten) Zeitraum.
 
 ### **8.2 Grenzen**
 
--**Zusammenhang statt Ursache** Die Ergebnisse zu Verspätungen und Bewertungen sind Beobachtungen und keine Ursache-Wirkungs-Nachweise.
--**Kein Power-BI-Service:**Mit dem Hochschulaccount ist eine Veröffentlichung nicht möglich, weshalb die Dashboards als PDF exportiert werden.
--**Begrenzte Infrastruktur:** Die Cloud-Datenbank läuft auf einem Hochschulacccount, welcher an begrenzte Rechen- und Laufzeit geknüpft. Dokumentation, Readme und Exporte sind dauerhafte Nachweise.
--**Power BI Desktop nur auf Windows:** der Autor arbeitet auf einem MacBook Air M2, auf welchem auch der ELT-Prozess vollzogen wurde. Mittels UTM-Virtual-Machine wurde Windows 11 für ARM emuliert. Dank der Cloud-Datenbank war der Datentransfer einfach umzusetzen.
+**Zusammenhang statt Ursache** Die Ergebnisse zu Verspätungen und Bewertungen sind Beobachtungen und keine Ursache-Wirkungs-Nachweise.
+
+**Kein Power-BI-Service:**Mit dem Hochschulaccount ist eine Veröffentlichung nicht möglich, weshalb die Dashboards als PDF exportiert werden.
+
+**Begrenzte Infrastruktur:** Die Cloud-Datenbank läuft auf einem Hochschulacccount, welcher an begrenzte Rechen- und Laufzeit geknüpft. Dokumentation, Readme und Exporte sind dauerhafte Nachweise.
+
+**Power BI Desktop nur auf Windows:** der Autor arbeitet auf einem MacBook Air M2, auf welchem auch der ELT-Prozess vollzogen wurde. Mittels UTM-Virtual-Machine wurde Windows 11 für ARM emuliert. Dank der Cloud-Datenbank war der Datentransfer einfach umzusetzen.
 
 ## **9. Ausblick**
 
