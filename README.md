@@ -208,7 +208,7 @@ Die folgende Abbildung zeigt das in Power BI aufgebaute Starschema.
 
 Direkte Beziehungen von der fct_order_items Tabelle zu den Dimensionstabellen für die Käufer und Daten wurden entfernt, da zwei Faktentabellen zu mehrdeutigen Filtermöglichkeiten führen. Über den Zusammenhang von fct_orders und fct_order_items werden Filterungen wiederum ermöglicht.
 
-### **7.2 Kennzeichen/Measure**
+### **7.2 Kennzahlen/Measure**
 
 Alle definierten Measuren befinden sich in der Tabelle _Kennzahlen. Die meisten hängen an der fct_order_items Tabelle um feingranulare Filterungen wie bspw. nach Verkäuferdaten durchführen zu können. Die folgende Tabelle gibt alle definierten Kennzahlen inkl. ihrer Definition an.
 
